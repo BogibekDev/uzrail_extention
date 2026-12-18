@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>uzrail kuzatuvchi</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>🚆 uzrail kuzatuvchi</h1>
+    <div class="row">
+      <button id="toggle" class="primary">Ishga tushirish</button>
+      <button id="showWorker">Ishchi tabni ko'rsatish</button>
+      <span id="status" class="muted"></span>
+    </div>
+    <div id="health" class="muted" style="margin-top:8px"></div>
+  </header>
+
+  <section>
+    <h2>Kuzatuvlar</h2>
+    <div id="watches"></div>
+    <details id="newWatch">
+      <summary>➕ Yangi kuzatuv</summary>
+      <div class="grid">
+        <div>
+          <label>Qayerdan<input id="wFrom" autocomplete="off" placeholder="nomini yozing: Tosh…"></label>
+          <div id="fromSug" class="chips"></div>
+        </div>
+        <div>
+          <label>Qayerga<input id="wTo" autocomplete="off" placeholder="nomini yozing: Urg…"></label>
+          <div id="toSug" class="chips"></div>
+        </div>
+        <label>Sana<input id="wDate" type="date"></label>
+      </div>
+      <p class="muted">Stansiya nomini yoza boshlang: variantlar saytning o'z ro'yxatidan chiqadi (1–3 soniya). Variantni bosib tanlang.</p>
+      <div class="row">
+        <button id="probe">Poyezdlarni saytdan o'qish</button>
+        <span id="probeMsg" class="muted"></span>
+      </div>
+      <div id="trainList" class="chips"></div>
+      <label>Poyezdlar (muhimlik tartibida, vergul bilan)<input id="wTrains" placeholder="125Ч, 056Ч"></label>
+      <h3>Yo'lovchilar <span class="muted">(4 tagacha, bosish tartibi — navbat)</span></h3>
+      <div id="passPick" class="chips"></div>
+      <div class="grid">
+        <label>Vagon turi<select id="wCar"></select></label>
+        <label>O'rin<select id="wBerth"></select></label>
+        <label>Yon joylar<select id="wSide"></select></label>
+        <label>Bir nechta yo'lovchi<select id="wMode"></select></label>
+        <label>Chegirma berilmasa<select id="wNoDisc">
+          <option value="ask">Har safar so'ralsin</option>
+          <option value="continue">To'liq narxda baribir olinsin</option>
+          <option value="stop">Olinmasin</option>
+        </select></label>
+      </div>
+      <div class="row"><button id="addWatch" class="primary">Kuzatuvni qo'shish</button><span id="watchMsg" class="warn"></span></div>
+    </details>
+  </section>
+
+  <section>
+    <h2>Yo'lovchilar</h2>
+    <p class="muted">Ro'yxat saytdagi «Mening sayohatdagi hamrohlarim» bo'limidan olinadi. Bu yerda faqat chegirma turi va JSHSHIR saqlanadi.</p>
+    <div class="row"><button id="sync">Saytdan yangilash</button><span id="syncMsg" class="muted"></span></div>
+    <table id="passengers"></table>
+  </section>
+
+  <section>
+    <h2>Sozlamalar</h2>
+    <div class="grid">
+      <label>Telegram bot tokeni<input id="tgToken" type="password" autocomplete="off"></label>
+      <label>Telegram chat ID<input id="tgChat" autocomplete="off"></label>
+      <label>Tekshirish oralig'i, eng kam (sek)<input id="pollMin" type="number" min="1" step="1"></label>
+      <label>Tekshirish oralig'i, eng ko'p (sek)<input id="pollMax" type="number" min="1" step="1"></label>
+      <label>Band qilish muddati (daqiqa)<input id="holdMin" type="number" min="1" step="1"></label>
+      <label>Sayt logini: telefon yoki email (ixtiyoriy)<input id="sitePhone" autocomplete="off" placeholder="998901234567 yoki ism@pochta.uz"></label>
+      <label>Sayt paroli (ixtiyoriy)<input id="sitePassword" type="password" autocomplete="new-password"></label>
+      <label class="check"><input id="autoOffer" type="checkbox"> Ofertani mening nomimdan belgilab, to'lov sahifasigacha borsin</label>
+    </div>
+    <p class="muted">Login va parol yozilsa, sessiya tugaganda kengaytma saytga o'zi qayta kiradi. Ular Chrome xotirasida shifrlanmagan holda saqlanadi.</p>
+    <div class="row"><button id="saveSettings">Saqlash</button><button id="testTg">Telegram'ga sinov xabari</button><span id="settingsMsg" class="muted"></span></div>
+  </section>
+
+  <section>
+    <h2>Jurnal</h2>
+    <div id="log" class="log"></div>
+  </section>
+</main>
+<script src="lib.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

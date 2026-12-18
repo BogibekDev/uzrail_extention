@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="panel.css">
+<style>
+  body { width: 340px; }
+  main { padding: 12px; max-width: none; }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  .watch { padding: 8px 10px; margin-bottom: 6px; }
+  .row { margin-top: 8px; }
+  button { padding: 6px 10px; }
+  #status { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🚆 uzrail kuzatuvchi</h1>
+  <div class="row">
+    <button id="toggle" class="primary">Ishga tushirish</button>
+    <button id="showWorker">Ishchi tab</button>
+    <button id="openPanel">Sozlash ↗</button>
+  </div>
+  <span id="status" class="muted"></span>
+  <div id="health" class="muted" style="margin-top:4px"></div>
+  <div id="watches" style="margin-top:10px"></div>
+</main>
+<script src="lib.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
